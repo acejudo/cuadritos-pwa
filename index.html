@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-I8QLRlZBC/yyev9XlzXEiZLfO0tNRVoda5CD8RnpYV0='; style-src 'sha256-PBysa3FM3JiAalvg4wD5X29pi4o6vQsSmuaukxIiyp4='; font-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-SpJqdHU6o66J2ZjBhJXO38JBLRug06GXO38Rlsgk5d8='; style-src 'sha256-PBysa3FM3JiAalvg4wD5X29pi4o6vQsSmuaukxIiyp4='; font-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fbf8f1">
 <meta name="description" content="El juego de unir puntos y cerrar cuadritos, para dos en el mismo móvil o contra el gato.">
@@ -110,7 +110,7 @@ main{flex:1;position:relative;min-height:0;overflow:hidden}
 <body>
 <div class="app">
   <header>
-    <div class="lvl"><h1 id="title">Cuadritos</h1><p id="sub">Turno de Jugador 1</p></div>
+    <div class="lvl"><h1 id="title">Cuadritos</h1><p id="sub">Te toca</p></div>
     <div class="petw" id="petw">
       <div class="pet" id="pet" data-f="idle" role="img" aria-label="Gato mascota">
         <svg viewBox="0 0 64 64" aria-hidden="true">
@@ -256,7 +256,7 @@ function cpuMove(G,lvl){
 
 /* ---------- estado y guardado ---------- */
 // Se guardan solo las jugadas; el tablero se reconstruye con replay().
-const defOpts=()=>({undo:true,pet:true,sound:true,mode:'2p',size:1,lvl:1});
+const defOpts=()=>({undo:true,pet:true,sound:true,mode:'cpu',size:1,lvl:0}); // por defecto, contra el Gatito (fácil)
 function fresh(opts,wins,first){opts=opts||defOpts();return{size:opts.size,mode:opts.mode,first:first||0,moves:[],wins:wins||[0,0,0],opts}}
 function rebuild(){const[C,R]=SIZES[S.size];G=replay(C,R,S.first,S.moves)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -268,7 +268,7 @@ function check(d){
   const g=geom(...SIZES[d.size]);
   if(!Array.isArray(d.moves)||d.moves.length>g.NL||!d.moves.every(m=>int(m,0,g.NL-1))||new Set(d.moves).size!==d.moves.length)return null;
   const o=d.opts&&typeof d.opts==='object'?d.opts:{};
-  const opts={undo:o.undo!==false,pet:o.pet!==false,sound:o.sound!==false,mode:o.mode==='cpu'?'cpu':'2p',size:int(o.size,0,SIZES.length-1)?o.size:d.size,lvl:int(o.lvl,0,LVLS.length-1)?o.lvl:1};
+  const opts={undo:o.undo!==false,pet:o.pet!==false,sound:o.sound!==false,mode:o.mode==='cpu'?'cpu':'2p',size:int(o.size,0,SIZES.length-1)?o.size:d.size,lvl:int(o.lvl,0,LVLS.length-1)?o.lvl:0};
   const wins=Array.isArray(d.wins)&&d.wins.length===3&&d.wins.every(w=>int(w,0,1e6))?d.wins.slice():[0,0,0];
   return{size:d.size,mode:d.mode,first:d.first,moves:d.moves.slice(),wins,opts};
 }

@@ -9,6 +9,7 @@ El juego de puntos y cajas (Timbiriche): por turnos se unen dos puntos vecinos y
 - **Funciona solo**: `index.html` funciona aunque se abra sin el resto de archivos. El resto sirve para la PWA.
 - **Sin anuncios, analítica ni peticiones a terceros.**
 - Textos de la interfaz en **español**.
+- Por defecto se juega contra el gato en el nivel Gatito (fácil), tablero mediano.
 - Sonido activado por defecto (interruptor en Ajustes, `opts.sound`).
 - Ayudas: Deshacer activado por defecto (contra el gato deshace también sus jugadas hasta la última tuya). Mascota activada por defecto.
 

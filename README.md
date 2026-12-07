@@ -10,7 +10,7 @@ Por turnos, cada jugador une dos puntos vecinos con una raya. Quien traza el cua
 
 Toca cerca de la raya que quieres trazar: mientras mantienes el dedo se ve en punteado y puedes corregirla arrastrando; se pinta al levantarlo.
 
-En Ajustes puedes jugar contra el gato con cuatro niveles (Gatito, Gato, Gato listo y Gato sabio) y elegir tablero pequeño (4×4), mediano (5×6) o grande (6×8). Los sonidos (lápiz, cuadritos, maullidos) se pueden quitar ahí mismo.
+Por defecto juegas contra el gato en su nivel más fácil (Gatito). En Ajustes puedes cambiar a dos jugadores en el mismo móvil o subirle el nivel (Gato, Gato listo y Gato sabio) y elegir tablero pequeño (4×4), mediano (5×6) o grande (6×8). Los sonidos (lápiz, cuadritos, maullidos) se pueden quitar ahí mismo.
 
 ## Instalar en el móvil
 
