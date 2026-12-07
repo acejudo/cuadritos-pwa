@@ -62,6 +62,7 @@ Repositorio `cuadritos-pwa` en GitHub, Pages desde `main` en la raíz: `https://
 
 - Tema claro de hoja de cuaderno (los colores azul/naranja vienen de la hoja de Timbiriche en papel). El gato lleva contorno oscuro para verse sobre fondo claro.
 - Marcas de cuadrito con forma además de color (círculo / cruz) para que se distingan sin ver colores.
+- Las rayas que cierran cuadrito tienen preferencia al tocar (`lineAt`): dentro de un cuadrito con 3 lados se elige el que falta, y cerca cuentan 0,25 más cerca. Tocar justo encima de otra raya (< 0,1) la respeta, para poder no cerrar a propósito. Motivo: al ir rápido se pintaba la raya vecina en lugar de cerrar.
 - La siguiente partida la empieza el otro jugador; Reiniciar mantiene quién empieza.
 - Sin fuente alojada: `system-ui`.
 

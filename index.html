@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-SpJqdHU6o66J2ZjBhJXO38JBLRug06GXO38Rlsgk5d8='; style-src 'sha256-PBysa3FM3JiAalvg4wD5X29pi4o6vQsSmuaukxIiyp4='; font-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-hqJGtd2ft/0r04UEBJQIw8aNnn3MPjb1P8LPxjQBqXA='; style-src 'sha256-PBysa3FM3JiAalvg4wD5X29pi4o6vQsSmuaukxIiyp4='; font-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fbf8f1">
 <meta name="description" content="El juego de unir puntos y cerrar cuadritos, para dos en el mismo móvil o contra el gato.">
@@ -332,13 +332,18 @@ document.fonts?.ready.then(fit);
 /* ---------- interacción ---------- */
 // La línea elegida es la libre más cercana al dedo (como mucho a 0,42 cuadritos). Se ve en punteado mientras
 // el dedo está apoyado y se pinta al levantarlo, así se puede corregir arrastrando.
+// Las que cierran un cuadrito tienen preferencia: tocar dentro de un cuadrito con 3 lados elige el que falta
+// (puntuación 0,1) y cerca cuentan 0,25 más cerca de lo que están. Tocar justo encima de otra raya (< 0,1) la respeta.
 function lineAt(ev){
   const svg=$('grid');if(!svg)return-1;
   const r=svg.getBoundingClientRect(),{C}=G.g,k=(C+2*PAD)/r.width;
   const x=(ev.clientX-r.left)*k-PAD,y=(ev.clientY-r.top)*k-PAD;let best=-1,bd=.42;
+  const inBox=b=>{const bx=b%C,by=Math.floor(b/C);return x>bx-.1&&x<bx+1.1&&y>by-.1&&y<by+1.1};
   G.lines.forEach((p,l)=>{
     if(p>=0)return;const[x1,y1,x2,y2]=G.g.seg[l];
-    const d=y1===y2?Math.hypot(Math.max(x1-x,0,x-x2),y-y1):Math.hypot(x-x1,Math.max(y1-y,0,y-y2));
+    let d=y1===y2?Math.hypot(Math.max(x1-x,0,x-x2),y-y1):Math.hypot(x-x1,Math.max(y1-y,0,y-y2));
+    const closes=G.g.lineBoxes[l].filter(b=>G.boxes[b]<0&&sides(G,b)===3);
+    if(closes.length)d=Math.min(d-.25,closes.some(inBox)?.1:Infinity);
     if(d<bd){bd=d;best=l}
   });
   return best;
